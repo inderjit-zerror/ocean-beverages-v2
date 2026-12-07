@@ -1,0 +1,34 @@
+html,
+body {
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+/* Tablets keep the stacked layout, just a little larger. */
+@media (min-width: 600px) {
+  html,
+  body {
+    font-size: 15px;
+  }
+}
+
+/* From small laptops up, 1rem tracks the viewport so the whole layout scales as one.
+   Components switch to their desktop layout at the same width (Tailwind lg). */
+@media (min-width: 1024px) {
+  html,
+  body {
+    font-size: 0.88vw;
+  }
+}
+@media (min-width: 1440px) {
+  html,
+  body {
+    font-size: 0.93vw;
+  }
+}
+@media (min-width: 2500px) {
+  html,
+  body {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #012169;
+  --color-abyss: #000d33;
+  --color-ocean: #0241ce;
+  --color-sky: #3974fd;
+  --color-gold: #fec52e;
+  --color-sand: #e4b64a;
+  --color-foam: #d5f0f7;
+  --color-mist: #eef8fb;
+  --color-cream: #fff6e8;
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", Arial, sans-serif;
+  --font-body: var(--font-poppins), Poppins, Arial, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 26s linear infinite;
+  --animate-bubble: bubble-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-spin-slow: spin 14s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes bubble-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+* {
+  user-select: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  /* Top-bar colours; switched by Header.jsx to match the section underneath. */
+  --header-ink: #ffffff;
+  --header-paper: var(--color-navy);
+}
+html[data-nav="light"] {
+  --header-ink: var(--color-navy);
+  --header-paper: #ffffff;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+  background: #fff;
+  color: var(--color-navy);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+.scroller_none {
+  scrollbar-width: none;
+}
+.scroller_none::-webkit-scrollbar {
+  display: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* The liquid cursor (PointerFX) replaces the system one on mouse devices only. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor :is(input, textarea, select, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+/* Moving highlight for [data-tilt] cards; PointerFX sets --gx, --gy and --glare. */
+[data-glare] {
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 55%);
+  opacity: calc(var(--glare, 0) * 0.55);
+  mix-blend-mode: soft-light;
+  transition: opacity 0.5s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.padding {
+  padding: 1rem;
+}
+@media (min-width: 1024px) {
+  .padding {
+    padding: 2.5rem;
+  }
+}
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.h-screen {
+  height: 100vh !important;
+  height: 100svh !important;
+}
+.container {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* Display type: heavy, tight, slightly condensed Bricolage. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 84%;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .eyebrow {
+    font-size: 0.82rem;
+  }
+}
+
+/* Masks used for line-by-line text reveals. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
