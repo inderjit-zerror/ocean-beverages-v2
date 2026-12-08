@@ -19,8 +19,14 @@
   --animate-marquee: marquee 26s linear infinite;
   --animate-bubble: bubble-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-spin-slow: spin 14s linear infinite;
+  --animate-tide: tide 9s linear infinite;
 
   @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes tide {
     to {
       transform: translate3d(-50%, 0, 0);
     }
@@ -51,6 +57,17 @@ html {
 html[data-nav="light"] {
   --header-ink: var(--color-navy);
   --header-paper: #ffffff;
+}
+
+/* Sections that need the bottom edge (the /story chapters) send the menu dock up to the top. */
+html[data-dock="top"] [data-site-dock] {
+  transform: translateY(calc(-100svh + 100% + 2rem));
+}
+/* On phones the dock needs the whole top edge, so the logo bar steps aside. */
+@media (max-width: 1023px) {
+  html[data-dock="top"] [data-site-header] {
+    visibility: hidden;
+  }
 }
 
 body {

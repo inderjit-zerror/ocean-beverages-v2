@@ -1,7 +1,11 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import LiquidCanvas from "@/components/common/LiquidCanvas";
 import Logo from "@/components/common/Logo";
 import BackToTop from "@/components/common/BackToTop";
 import { navLinks } from "@/data/home";
+import { storyNav } from "@/data/story";
 import { siteConfig } from "@/config/site";
 
 const socials = [
@@ -13,6 +17,7 @@ const socials = [
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const links = usePathname()?.startsWith("/story") ? storyNav : navLinks;
 
   return (
     <footer
@@ -43,7 +48,7 @@ export default function Footer() {
           <nav aria-label="Footer" className="lg:col-span-3 lg:col-start-7">
             <p className="eyebrow text-white/50">Navigate</p>
             <ul className="mt-[1.2rem] flex flex-col gap-[0.5rem]">
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}

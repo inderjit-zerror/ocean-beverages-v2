@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Logo from "@/components/common/Logo";
 import { ArrowRight, ArrowUpRight } from "@/components/common/Icons";
 import { navLinks, ORDER_ANCHOR } from "@/data/home";
+import { storyNav } from "@/data/story";
 import { siteConfig } from "@/config/site";
 import { onSiteReady } from "@/lib/ready";
 
@@ -15,6 +17,8 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [hidden, setHidden] = useState(false);
+  // Each homepage has its own section anchors.
+  const links = usePathname()?.startsWith("/story") ? storyNav : navLinks;
 
   useEffect(() => onSiteReady(() => setReady(true)), []);
 
@@ -76,6 +80,7 @@ export default function Header() {
   return (
     <>
       <header
+        data-site-header
         inert={hidden || !ready}
         className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[1rem] py-[1rem] text-[var(--header-ink)] transition-[color,opacity,transform] duration-500 ease-expo lg:px-[2.5rem] lg:py-[1.5rem] ${
           ready && !hidden ? "translate-y-0 opacity-100" : "-translate-y-[1.5rem] opacity-0"
@@ -105,7 +110,7 @@ export default function Header() {
       >
         <nav aria-label="Primary">
           <ul className="flex flex-col">
-            {navLinks.map((link, i) => (
+            {links.map((link, i) => (
               <li key={link.href} className="overflow-hidden border-b border-white/15">
                 <a
                   href={link.href}
@@ -138,7 +143,8 @@ export default function Header() {
 
       {/* Floating dock */}
       <div
-        className={`fixed bottom-[1rem] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-[0.35rem] rounded-full bg-white p-[0.35rem] shadow-[0_0.6rem_2rem_rgba(1,33,105,0.22)] transition-[transform,opacity] duration-700 ease-expo lg:bottom-[1.4rem] ${
+        data-site-dock
+        className={`fixed bottom-[1rem] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-[0.35rem] rounded-full bg-white p-[0.35rem] shadow-[0_0.6rem_2rem_rgba(1,33,105,0.22)] transition-[transform,translate,opacity] duration-700 ease-expo lg:bottom-[1.4rem] ${
           ready ? "translate-y-0 opacity-100" : "translate-y-[6rem] opacity-0"
         }`}
       >
