@@ -5,9 +5,9 @@ import Shelf from "@/components/story/Shelf";
 import ReadTheBottle from "@/components/story/ReadTheBottle";
 import Proof from "@/components/story/Proof";
 import Finale from "@/components/story/Finale";
-import Reviews from "@/components/home/Reviews";
+import Voices from "@/components/story/Voices";
 import Finder from "@/components/home/Finder";
-import Order from "@/components/home/Order";
+import Stockists from "@/components/story/Stockists";
 import { createMetadata } from "@/lib/seo";
 
 // Alternative homepage: the brand told as a scroll story, one bottle through six chapters.
@@ -20,9 +20,9 @@ export default function StoryPage() {
       <Shelf />
       <ReadTheBottle />
       <Proof />
-      <Reviews />
+      <Voices />
       <Finder />
-      <Order />
+      <Stockists />
       <Finale />
     </>
   );

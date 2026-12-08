@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import Button from "@/components/common/Button";
+import FizzCanvas from "@/components/common/FizzCanvas";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/device";
 import { ORDER_ANCHOR } from "@/data/home";
@@ -54,12 +55,15 @@ export default function Finale() {
 
   return (
     <section ref={root} data-header="light" className="relative overflow-clip bg-white text-navy">
+      {/* Interactive fizz behind everything: stir it with the pointer, click or tap to pop */}
+      <FizzCanvas lightFrom={0.66} className="absolute inset-0 h-full w-full" />
+
       {/* Vertical brand line down the edges, desktop only */}
       <p aria-hidden="true" className="eyebrow absolute left-[2.5rem] top-[11rem] hidden origin-top-left translate-y-[22rem] -rotate-90 whitespace-nowrap text-navy/40 lg:block">
         {finale.side}
       </p>
 
-      <div className="px-[1rem] pt-[6rem] text-center lg:px-[2.5rem] lg:pt-[11rem]">
+      <div className="relative px-[1rem] pt-[6rem] text-center lg:px-[2.5rem] lg:pt-[11rem]">
         <p className="mx-auto max-w-[32rem] text-[1.15rem] leading-[1.5] text-navy/65 lg:text-[1.3rem]">{finale.lead}</p>
 
         <p data-beats className="display mx-auto mt-[2.5rem] text-[13.5vw] lg:mt-[4rem] lg:text-[10rem]">
@@ -76,6 +80,10 @@ export default function Finale() {
           <Button href={ORDER_ANCHOR} variant="ocean">
             Order in minutes
           </Button>
+          <p className="flex items-center gap-[0.5rem] text-[0.85rem] font-medium uppercase tracking-[0.12em] text-navy/50">
+            <span className="inline-block size-[0.45rem] animate-pulse rounded-full bg-ocean/60" />
+            Stir the bubbles, or tap to fizz
+          </p>
         </div>
       </div>
 

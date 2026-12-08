@@ -402,7 +402,8 @@ export function createBottleRenderer(canvas, { lowEnd = false } = {}) {
     gl.deleteBuffer(vbo);
     gl.deleteBuffer(ibo);
     gl.deleteProgram(program);
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    // The context itself is left alone: the same canvas may get a new renderer straight
+    // away (effects re-run), and a context that was thrown away cannot be reused.
   };
 
   return { draw, dispose };

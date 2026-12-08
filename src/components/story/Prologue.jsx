@@ -6,9 +6,6 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { isLowEndDevice, prefersReducedMotion } from "@/lib/device";
 import { collage, prologue, turn } from "@/data/story";
 
-// Words that turn brand blue once they light up.
-const ACCENT = new Set(["half", "electrolytes,", "electrolytes"]);
-
 /*
   The set-up: a long statement that fills in as you read, the turn of the story,
   then a loose collage of pictures and two short notes. Ends on a full-width shot
@@ -21,14 +18,17 @@ export default function Prologue() {
     () => {
       if (prefersReducedMotion()) return;
 
+      // Words go from a quarter strength to full, a few at a time, with the reading line
+      // held in the upper part of the screen.
       gsap.fromTo(
         "[data-word]",
-        { opacity: 0.14 },
+        { opacity: 0.25 },
         {
           opacity: 1,
           ease: "none",
-          stagger: 0.5,
-          scrollTrigger: { trigger: "[data-statement]", start: "top 76%", end: "bottom 55%", scrub: 0.5 },
+          duration: 3,
+          stagger: 1,
+          scrollTrigger: { trigger: "[data-statement]", start: "top 42%", end: "bottom 8%", scrub: 0.6 },
         }
       );
 
@@ -100,17 +100,17 @@ export default function Prologue() {
 
   return (
     <section ref={root} id="idea" data-header="light" className="relative bg-white text-navy">
-      {/* Statement */}
-      <div className="grid gap-[2rem] px-[1rem] pt-[6rem] lg:grid-cols-12 lg:px-[2.5rem] lg:pt-[11rem]">
-        <p className="eyebrow text-ocean lg:col-span-2 lg:pt-[1rem]">The idea</p>
-        <div data-statement className="display text-[9.6vw] leading-[0.96] lg:col-span-9 lg:text-[5.7rem]">
+      {/* Statement: one narrow centred column, a blank line between thoughts */}
+      <div className="px-[1.25rem] pt-[6.25rem] lg:px-0 lg:pt-[12.4rem]">
+        <div
+          data-statement
+          className="display mx-auto max-w-[50rem] text-[min(9.6vw,3rem)] leading-[1]! tracking-[-0.016em]! lg:max-w-[71rem] lg:text-[5.68rem]"
+        >
           {prologue.map((paragraph, p) => (
-            <p key={p} className="mb-[0.55em] last:mb-0">
+            <p key={p} className="mb-[1em] last:mb-0">
               {paragraph.split(" ").map((word, w) => (
                 <span key={w}>
-                  <span data-word className={`inline-block ${ACCENT.has(word) ? "text-ocean" : ""}`}>
-                    {word}
-                  </span>{" "}
+                  <span data-word>{word}</span>{" "}
                 </span>
               ))}
             </p>

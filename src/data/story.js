@@ -1,6 +1,6 @@
 // Content for the /story homepage. Copy and imagery change here, not in components.
 
-import { flavours, fruit } from "@/data/home";
+import { flavours } from "@/data/home";
 
 export const storyNav = [
   { label: "The idea", href: "#idea" },
@@ -170,52 +170,37 @@ export const shelfIntro = {
 // Bento grid: what every bottle promises.
 export const proof = [
   {
-    kind: "photo",
-    span: "wide",
-    image: "/images/cinematic/mango.jpg",
-    title: "Tastes like the fruit on the label",
-    copy: "Mango that tastes like mango, not candy. 12% fruit juice in every Fruit Drink.",
+    id: "caps",
+    title: "A cap colour for every flavour",
+    copy: "Orange for peach, yellow for mango, green for guava, red for apple. Yours is easy to spot in the fridge.",
   },
   {
-    kind: "tint",
-    bg: "#012169",
-    ink: "#ffffff",
-    accent: "#fec52e",
-    figure: "B3·B5·B7",
-    title: "Three B vitamins",
-    copy: "In every Fruit Drink and Zero Edition bottle.",
-    art: fruit.passion,
+    id: "juice",
+    title: "12% fruit juice",
+    copy: "Real fruit in a ready-to-serve drink, so it tastes like the name on the label.",
   },
   {
-    kind: "tint",
-    bg: "#fec52e",
-    ink: "#012169",
-    accent: "#012169",
-    figure: "E+",
-    title: "Electrolytes",
-    copy: "So the sip does more than wet your lips.",
-    art: fruit.lime,
+    id: "vitamins",
+    title: "B3 · B5 · B7, on the front",
+    copy: "Three added B vitamins, listed plainly on every label. No small-print hunting.",
   },
   {
-    kind: "tint",
-    bg: "#d5f0f7",
-    ink: "#012169",
-    accent: "#0241ce",
-    figure: "6g",
-    title: "Sugar per 100ml",
+    id: "sugar",
+    title: "6g of sugar per 100ml",
     copy: "Lighter than a juice. Fruity, never syrupy.",
-    art: fruit.guava,
   },
   {
-    kind: "photo",
-    image: "/images/cinematic/zero.jpg",
-    title: "Zero Edition",
-    copy: "No added sugar. 8 kcal per 100ml.",
+    id: "zero",
+    title: "Zero Edition, no added sugar",
+    copy: "8 kcal per 100ml, with the same B vitamins and electrolytes.",
   },
   {
-    kind: "photo",
-    span: "wide",
-    image: "/images/cinematic/friends.jpg",
+    id: "electrolytes",
+    title: "Electrolytes in every sip",
+    copy: "Added to every bottle, so the sip does more than wet your lips.",
+  },
+  {
+    id: "order",
     title: "Chilled, and minutes away",
     copy: "On Blinkit, Swiggy Instamart, Zepto, Flipkart Minutes and JioMart.",
     href: "#order",
